@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Nine 27 Pharmacy Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="logo">Nine27 Pharmacy</div>
+            <ul class="nav-links">
+                <li class="active" data-page="dashboard"><a href="#dashboard">Dashboard</a></li>
+                <li data-page="inventory"><a href="#inventory">Inventory Management</a></li>
+                <li data-page="categories"><a href="#categories">Categories Management</a></li>
+                <li data-page="orders"><a href="#orders">Order Management</a></li>
+                <li data-page="archive"><a href="#archive">Archive</a></li>
+                <li data-page="users"><a href="#users">User Management</a></li>
+                <li data-page="reports"><a href="#reports">Reports</a></li>
+                <li data-page="announcement"><a href="#announcement">Announcement</a></li>
+                <li data-page="settings"><a id="sidebar-logout-link" href="#settings">Logout</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content" id="content-area">
+            <!-- Default Dashboard Content -->
+            <section id="dashboard-page" class="page">
+                <h1>Welcome to Nine 27 Pharmacy Dashboard</h1>
+                <p>Use the sidebar to navigate between modules.</p>
+
+                <!-- Example Firebase Test Buttons -->
+                <div class="firebase-test">
+                    <button id="add-user-btn">Add Sample User</button>
+                    <button id="get-users-btn">Get All Users</button>
+                    <ul id="user-list"></ul>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="navigation.js"></script> <!-- Your navigation handler -->
+    <script>
+        // Example Firebase integration with preload.js API
+        const addUserBtn = document.getElementById('add-user-btn');
+        const getUsersBtn = document.getElementById('get-users-btn');
+        const userList = document.getElementById('user-list');
+
+        addUserBtn.addEventListener('click', async () => {
+            if (window.firebaseAPI) {
+                await window.firebaseAPI.addUser('user_' + Date.now(), { name: 'Aeron', age: 25 });
+                alert('Sample user added to Firebase!');
+            } else {
+                alert('Firebase not initialized.');
+            }
+        });
+
+        getUsersBtn.addEventListener('click', async () => {
+            if (window.firebaseAPI) {
+                const users = await window.firebaseAPI.getUsers();
+                userList.innerHTML = ''; // Clear previous list
+                users.forEach(u => {
+                    const li = document.createElement('li');
+                    li.textContent = `${u.id}: ${u.name} (${u.age} yrs)`;
+                    userList.appendChild(li);
+                });
+            } else {
+                alert('Firebase not initialized.');
+            }
+        });
+    </script>
+</body>
+</html>
