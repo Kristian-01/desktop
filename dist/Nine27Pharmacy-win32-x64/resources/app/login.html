@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Nine 27 Pharmacy - Admin Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-container {
+            background: white;
+            padding: 48px;
+            border-radius: 14px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            width: 440px;
+            max-width: 90%;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo h1 {
+            color: #10b981;
+            font-size: 32px;
+            margin-bottom: 8px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo p {
+            color: #9ca3af;
+            font-size: 15px;
+            font-weight: 400;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #1f2937;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 15px;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.2s ease;
+            background: white;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #10b981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px 24px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(16, 185, 129, 0.3);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .login-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .error-message {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 500;
+            border: 1px solid #fecaca;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .admin-note {
+            margin-top: 24px;
+            padding: 16px;
+            background: #f5f6fa;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #e5e7eb;
+        }
+
+        .admin-note h4 {
+            color: #1f2937;
+            font-size: 14px;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .admin-note p {
+            color: #9ca3af;
+            font-size: 13px;
+        }
+
+        .attempts-warning {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 16px;
+            display: none;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 500;
+            border: 1px solid #fde68a;
+        }
+
+        .attempts-warning.show {
+            display: block;
+        }
+
+        .lockout-message {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 16px;
+            display: none;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+            border: 1px solid #fecaca;
+        }
+
+        .lockout-message.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="logo">
+            <h1>Nine 27 Pharmacy</h1>
+            <p>Admin Desktop Application</p>
+        </div>
+
+        <div id="lockout-message" class="lockout-message"></div>
+        <div id="attempts-warning" class="attempts-warning"></div>
+        <div id="error-message" class="error-message"></div>
+
+        <form id="login-form">
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    placeholder="Enter admin email"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input 
+                    type="password" 
+                    id="password" 
+                    placeholder="Enter password"
+                    required
+                >
+            </div>
+
+            <button type="submit" id="login-btn" class="login-btn">
+                Login
+            </button>
+        </form>
+
+        <div class="admin-note">
+            <h4>🔒 Restricted Access</h4>
+            <p>Only authorized admin account can access this system</p>
+        </div>
+    </div>
+
+    <script>
+        const loginForm = document.getElementById('login-form');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const loginBtn = document.getElementById('login-btn');
+        const errorMessage = document.getElementById('error-message');
+        const attemptsWarning = document.getElementById('attempts-warning');
+        const lockoutMessage = document.getElementById('lockout-message');
+
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.classList.add('show');
+            setTimeout(() => {
+                errorMessage.classList.remove('show');
+            }, 5000);
+        }
+
+        function showAttemptsWarning(remaining) {
+            if (remaining <= 3 && remaining > 0) {
+                attemptsWarning.textContent = `⚠️ Warning: ${remaining} login attempt${remaining > 1 ? 's' : ''} remaining before lockout`;
+                attemptsWarning.classList.add('show');
+            } else {
+                attemptsWarning.classList.remove('show');
+            }
+        }
+
+        function showLockout(minutes) {
+            lockoutMessage.textContent = `🔒 Account locked for ${minutes} minute${minutes > 1 ? 's' : ''} due to too many failed attempts`;
+            lockoutMessage.classList.add('show');
+            loginBtn.disabled = true;
+            loginBtn.textContent = `Locked (${minutes}m)`;
+        }
+
+        function hideLockout() {
+            lockoutMessage.classList.remove('show');
+            loginBtn.disabled = false;
+            loginBtn.textContent = 'Login';
+        }
+
+        // Check lockout status on page load
+        async function checkLockoutStatus() {
+            try {
+                const info = await window.firebaseAuth.getLoginAttemptsInfo();
+                if (info.isLocked) {
+                    showLockout(info.remainingMinutes);
+                } else {
+                    hideLockout();
+                    showAttemptsWarning(info.remainingAttempts);
+                }
+            } catch (error) {
+                console.error('Error checking lockout status:', error);
+            }
+        }
+
+        // Check status on load and every 30 seconds
+        checkLockoutStatus();
+        setInterval(checkLockoutStatus, 30000);
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+
+            if (!email || !password) {
+                showError('Please enter both email and password');
+                return;
+            }
+
+            // Disable button during login
+            loginBtn.disabled = true;
+            loginBtn.textContent = 'Logging in...';
+
+            try {
+                // Call Firebase Auth via preload API
+                const result = await window.firebaseAuth.login(email, password);
+                
+                if (result.success) {
+                    console.log('Login successful, redirecting to dashboard...');
+                    // Window will automatically reload to dashboard from main.js
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                
+                // Show user-friendly error message
+                let errorMsg = 'Login failed. Please try again.';
+                
+                if (error.message.includes('Account locked') || error.message.includes('Too many failed attempts')) {
+                    errorMsg = error.message;
+                } else if (error.message.includes('Unauthorized')) {
+                    errorMsg = 'Access denied. Only admin can access this system.';
+                } else if (error.message.includes('wrong-password') || 
+                           error.message.includes('user-not-found') || 
+                           error.message.includes('invalid-login-credentials') ||
+                           error.message.includes('invalid-credential')) {
+                    errorMsg = 'Invalid email or password.';
+                } else if (error.message.includes('invalid-email')) {
+                    errorMsg = 'Invalid email format.';
+                } else if (error.message.includes('network')) {
+                    errorMsg = 'Network error. Please check your connection.';
+                }
+                
+                showError(errorMsg);
+                
+                // Update lockout status after failed attempt
+                await checkLockoutStatus();
+                
+                // Re-enable button if not locked
+                if (!loginBtn.disabled) {
+                    loginBtn.textContent = 'Login';
+                }
+            }
+        });
+    </script>
+</body>
+</html>

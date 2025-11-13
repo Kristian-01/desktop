@@ -1,0 +1,1271 @@
+/*================================
+  1. BASE & CUSTOM PROPERTIES (The Foundation)
+================================*/
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary-green: #10b981;
+    --dark-green: #059669;
+    --light-green: #d1fae5;
+    --accent-blue: #3b82f6;
+    --accent-gold: #f59e0b;
+    --bg-light: #fafafa;
+    --bg-card: #FFFFFF;
+    --bg-secondary: #f5f6fa;
+    --border-color: #e5e7eb;
+    --text-primary: #1f2937;
+    --text-secondary: #4b5563;
+    --text-muted: #9ca3af;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+    --shadow-soft: 0 3px 10px rgba(0, 0, 0, 0.08);
+    --alert-red: #ef4444;
+    --alert-orange: #f97316;
+    --alert-yellow: #fbbf24;
+    --success-green: #10b981;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+}
+
+/* Global Reset and Layout Fix for Desktop */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden; 
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; 
+    background-color: var(--bg-light);
+    color: var(--text-primary);
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.container {
+    display: flex;
+    height: 100vh; 
+}
+
+/*================================
+  2. SIDEBAR (Navigation)
+================================*/
+.sidebar {
+    width: 260px;
+    background: linear-gradient(180deg, #059669 0%, #047857 100%);
+    color: white;
+    padding: 24px 0;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1); 
+    height: 100%; 
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    font-size: 1.5em;
+    font-weight: 700;
+    padding: 0 24px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+}
+
+.nav-links {
+    list-style: none;
+    padding: 8px 12px;
+    margin: 0;
+    flex-grow: 1;
+}
+
+.nav-links li {
+    margin-bottom: 4px;
+}
+
+.nav-links li a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95em;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.nav-links li a i {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    stroke-width: 2px;
+}
+
+.nav-links li a span {
+    flex: 1;
+}
+
+.nav-links li.active a {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4), 0 0 20px rgba(16, 185, 129, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.nav-links li.active a::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 28px;
+    background: linear-gradient(180deg, #d1fae5 0%, #10b981 100%);
+    border-radius: 0 4px 4px 0;
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.6);
+}
+
+.nav-links li a:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+    transform: translateX(3px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.nav-links li.active a:hover {
+    transform: translateX(0);
+    box-shadow: 0 4px 18px rgba(16, 185, 129, 0.5), 0 0 25px rgba(16, 185, 129, 0.25);
+}
+
+/*================================
+  3. MAIN CONTENT & HEADER
+================================*/
+.main-content {
+    flex-grow: 1;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    height: 100vh; 
+    box-sizing: border-box;
+    overflow: hidden;
+    background-color: var(--bg-light);
+}
+
+.dashboard-header {
+    flex-shrink: 0; 
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+    border-bottom: 2px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.dashboard-header h1 {
+    font-size: 1.75em;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0 0 4px 0;
+    letter-spacing: -0.5px;
+}
+
+.dashboard-header p {
+    color: var(--text-muted);
+    margin: 0;
+    font-size: 0.9em;
+    font-weight: 400;
+}
+
+/* Header Buttons */
+.header-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.header-actions button,
+.header-actions input[type="text"],
+.header-actions select {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9em;
+}
+
+.header-actions button {
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.settings-btn {
+    border: 2px solid var(--border-color);
+    background-color: white;
+    color: var(--text-secondary);
+    border-radius: 10px;
+}
+
+.settings-btn:hover {
+    background-color: var(--bg-secondary);
+    border-color: var(--primary-green);
+    color: var(--text-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.new-orders-btn {
+    background: linear-gradient(135deg, var(--primary-green) 0%, var(--dark-green) 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.2);
+}
+
+.new-orders-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+    filter: brightness(1.05);
+}
+
+.new-orders-btn:active,
+.settings-btn:active {
+    transform: translateY(0);
+}
+
+/*================================
+  4. DASHBOARD GRID & CARDS
+================================*/
+.dashboard-grid {
+    flex-grow: 1;
+    display: grid;
+    grid-template-columns: 2.8fr 1.2fr; 
+    grid-template-rows: auto 1.8fr 1fr; 
+    grid-gap: 20px;
+    overflow: hidden;
+}
+
+/* KPI Boxes (Row 1, Spans 2 Columns) */
+.kpi-container {
+    grid-column: 1 / span 2; 
+    display: flex;
+    gap: 16px;
+}
+
+.kpi-box {
+    background: white;
+    padding: 20px 24px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    flex: 1;
+    border-left: 4px solid var(--primary-green);
+    transition: all 0.3s ease;
+}
+
+.kpi-box:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+.kpi-box p {
+    font-size: 0.75em;
+    margin: 0 0 8px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.kpi-box h2 {
+    font-size: 2.2em;
+    font-weight: 700;
+    margin: 0 0 4px 0;
+    color: var(--text-primary);
+}
+
+.kpi-box span {
+    font-size: 0.85em;
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+.kpi-box.alert {
+    border-left: 4px solid var(--alert-red);
+}
+
+.kpi-box.alert h2 {
+    color: var(--alert-red);
+}
+
+/* General Card Style */
+.card {
+    background-color: var(--bg-card);
+    padding: 20px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    transition: box-shadow 0.3s ease;
+}
+
+.card:hover {
+    box-shadow: var(--shadow-lg);
+}
+
+.card h3 {
+    font-size: 1.1em;
+    font-weight: 600;
+    color: var(--text-primary);
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 12px;
+    margin: 0 0 16px 0;
+    letter-spacing: -0.3px;
+}
+
+/* 4.2. Monthly Sales (Chart Area) */
+.monthly-sales {
+    grid-column: 1 / 2;
+    grid-row: 2;
+}
+
+.chart-placeholder {
+    flex-grow: 1; 
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding-top: 5px;
+}
+
+/* 4.3. Right Panel (Stock Trend & Orders) */
+.right-panel {
+    grid-column: 2 / 3;
+    grid-row: 2 / span 2; 
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    overflow: hidden;
+}
+
+.stock-trend-right {
+    height: 30%; /* Fixed height distribution */
+    flex-shrink: 0;
+    overflow: auto;
+}
+
+.pending-orders {
+    height: 50%; 
+    flex-shrink: 0;
+    overflow: auto;
+}
+
+.orders-status-card {
+    height: 100%;
+    flex-shrink: 0;
+    overflow: auto;
+}
+
+.orders-status-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 10px;
+}
+
+.donut-chart-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.donut-center-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.donut-total {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1;
+}
+
+.donut-label {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+.orders-status-legend {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background-color: #f9fafb;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.legend-item:hover {
+    background-color: #f3f4f6;
+}
+
+.legend-color {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.legend-text {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex: 1;
+}
+
+.legend-label {
+    font-size: 14px;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.legend-value {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.critical-items {
+    height: 20%; 
+    flex-shrink: 0;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    background-color: #D4EDDA; 
+    color: var(--dark-green);
+    font-weight: 600;
+    font-size: 0.9em;
+    border: 1px solid #C3E6CB;
+    border-radius: 8px;
+}
+
+/* 4.4. Bottom Table (Stock Level Trend) */
+.stock-trend-bottom {
+    grid-column: 1 / 2;
+    grid-row: 3; 
+    height: auto; 
+    overflow: auto; 
+}
+
+/* Table Styling */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9em;
+}
+
+table thead {
+    background-color: var(--bg-secondary);
+}
+
+table th {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 2px solid var(--border-color);
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 0.85em;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+table td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-secondary);
+}
+
+table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+table tbody tr:hover {
+    background-color: var(--bg-secondary);
+}
+
+table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.table-placeholder-box {
+    background-color: var(--border-color);
+    height: 40px;
+    border-radius: 5px;
+    margin: 5px 0;
+}
+
+/*================================
+  5. BAR CHART VISUAL (Simulation)
+================================*/
+.bar-chart-visual {
+    display: flex;
+    align-items: flex-end; 
+    height: 90%; 
+    width: 95%;
+    margin: 0 auto;
+    border-left: 1px solid var(--border-color); 
+    border-bottom: 1px solid var(--border-color); 
+    justify-content: space-around;
+}
+
+.bar-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 10%;
+    margin: 0 3px;
+    height: 100%;
+    justify-content: flex-end;
+}
+
+.bar {
+    width: 100%;
+    background-color: var(--primary-green);
+    border-radius: 3px 3px 0 0;
+    box-shadow: 0 -2px 5px rgba(0, 128, 0, 0.2);
+    transition: height 0.3s;
+}
+
+.bar-wrapper small {
+    margin-top: 5px;
+    font-size: 0.7em;
+    color: var(--text-muted);
+}
+/*================================
+  6. NEW PAGE STRUCTURES
+================================*/
+.inventory-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-gap: 20px;
+    flex-grow: 1;
+}
+
+.inventory-grid .card {
+    margin-top: -12px;
+}
+
+/*================================
+  16. ANNOUNCEMENT STYLING
+================================*/
+#ann-list li {
+    background: white;
+    padding: 20px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    transition: all 0.2s ease;
+}
+
+#ann-list li:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+#ann-list li h4 {
+    color: var(--text-primary);
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 1.05em;
+}
+
+#ann-list li p {
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+#ann-list li small {
+    color: var(--text-muted);
+    font-size: 0.85em;
+}
+
+/*================================
+  17. REALTIME STATUS INDICATOR
+================================*/
+#realtime-status,
+#prescription-realtime-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--success-green);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+
+#realtime-status span:first-child,
+#prescription-realtime-status span:first-child {
+    width: 8px;
+    height: 8px;
+    background: #10b981;
+    border-radius: 50%;
+    display: inline-block;
+    animation: pulse 2s infinite;
+}
+
+/*================================
+  18. CRITICAL ITEMS ALERT
+================================*/
+.critical-items {
+    background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+    color: var(--dark-green);
+    padding: 16px;
+    border-radius: var(--radius-lg);
+    font-weight: 600;
+    font-size: 0.95em;
+    border: 2px solid #6ee7b7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/*================================
+  19. STOCK TREND & LISTS
+================================*/
+#stock-trend-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#stock-trend-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-size: 0.9em;
+}
+
+#stock-trend-list li:last-child {
+    border-bottom: none;
+}
+
+/*================================
+  20. RESPONSIVE ADJUSTMENTS
+================================*/
+@media (max-width: 1200px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto auto;
+    }
+    
+    .kpi-container {
+        grid-column: 1;
+        flex-wrap: wrap;
+    }
+    
+    .right-panel {
+        grid-column: 1;
+        grid-row: auto;
+    }
+}
+
+/*================================
+  7. LOGIN PAGE
+================================*/
+.login-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    width: 100%;
+    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+}
+
+.login-box {
+    background-color: var(--bg-card);
+    padding: 48px;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 440px;
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 36px;
+}
+
+.login-header h1 {
+    color: var(--primary-green);
+    margin: 0 0 8px 0;
+    font-size: 2.2em;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.login-header p {
+    color: var(--text-muted);
+    margin: 0;
+    font-size: 1em;
+    font-weight: 400;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 0.9em;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 12px 16px;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-size: 0.95em;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.2s ease;
+    background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+.login-btn {
+    background: linear-gradient(135deg, var(--primary-green) 0%, var(--dark-green) 100%);
+    color: white;
+    padding: 14px 24px;
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 1.05em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(16, 185, 129, 0.3);
+}
+
+.login-btn:active {
+    transform: translateY(0);
+}
+
+.login-footer {
+    text-align: center;
+    margin-top: 24px;
+    color: var(--text-muted);
+    font-size: 0.85em;
+}
+
+/*================================
+  8. STATUS BADGES & LABELS
+================================*/
+.status-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-align: center;
+}
+
+.status-pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-processing {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.status-shipped {
+    background: #e9d5ff;
+    color: #6b21a8;
+}
+
+.status-delivered {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.status-cancelled {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.status-verified {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.status-declined {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.status-processed {
+    background: #e9d5ff;
+    color: #6b21a8;
+}
+
+/*================================
+  9. ACTION BUTTONS (Edit, Delete, View)
+================================*/
+button,
+.btn {
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+}
+
+.btn-action {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.85em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 0 4px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn-view {
+    background: var(--accent-blue);
+    color: white;
+}
+
+.btn-view:hover {
+    background: #2563eb;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+.btn-edit {
+    background: var(--accent-gold);
+    color: white;
+}
+
+.btn-edit:hover {
+    background: #d97706;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+}
+
+.btn-delete {
+    background: var(--alert-red);
+    color: white;
+}
+
+.btn-delete:hover {
+    background: #dc2626;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+}
+
+.btn-success {
+    background: var(--success-green);
+    color: white;
+}
+
+.btn-success:hover {
+    background: var(--dark-green);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+}
+
+/*================================
+  10. MODALS & OVERLAYS
+================================*/
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(2px);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    max-width: 90vw;
+    max-height: 90vh;
+    overflow: auto;
+    animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/*================================
+  11. FORM INPUTS SYSTEM-WIDE
+================================*/
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="date"],
+input[type="tel"],
+input[type="password"],
+select,
+textarea {
+    font-family: 'Poppins', sans-serif;
+    padding: 12px 16px;
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    font-size: 0.95em;
+    transition: all 0.3s ease;
+    background: white;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="number"]:focus,
+input[type="date"]:focus,
+input[type="tel"]:focus,
+input[type="password"]:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12), 0 2px 8px rgba(16, 185, 129, 0.15);
+    transform: translateY(-1px);
+}
+
+input[type="text"]::placeholder,
+input[type="email"]::placeholder,
+input[type="number"]::placeholder,
+input[type="tel"]::placeholder,
+input[type="password"]::placeholder,
+textarea::placeholder {
+    color: var(--text-muted);
+}
+
+/*================================
+  12. FILTER BUTTONS - ENHANCED ACTIVE STATES
+================================*/
+.order-filter-btn,
+.prescription-filter-btn {
+    padding: 10px 20px;
+    border: 2px solid;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9em;
+    transition: all 0.25s ease;
+    font-family: 'Poppins', sans-serif;
+    background: white;
+    position: relative;
+}
+
+/* Default state - white background with colored border */
+.order-filter-btn[data-status="all"],
+.prescription-filter-btn[data-status="all"] {
+    border-color: var(--accent-blue);
+    color: var(--accent-blue);
+}
+
+.order-filter-btn[data-status="pending"],
+.prescription-filter-btn[data-status="pending"] {
+    border-color: #f97316;
+    color: #f97316;
+}
+
+.order-filter-btn[data-status="processing"] {
+    border-color: #3b82f6;
+    color: #3b82f6;
+}
+
+.order-filter-btn[data-status="shipped"] {
+    border-color: #9333ea;
+    color: #9333ea;
+}
+
+.order-filter-btn[data-status="delivered"],
+.prescription-filter-btn[data-status="verified"] {
+    border-color: #10b981;
+    color: #10b981;
+}
+
+.order-filter-btn[data-status="cancelled"],
+.prescription-filter-btn[data-status="declined"] {
+    border-color: #ef4444;
+    color: #ef4444;
+}
+
+.prescription-filter-btn[data-status="processed"] {
+    border-color: #9333ea;
+    color: #9333ea;
+}
+
+/* Hover state - light tint background */
+.order-filter-btn:hover,
+.prescription-filter-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.order-filter-btn[data-status="all"]:hover,
+.prescription-filter-btn[data-status="all"]:hover {
+    background: rgba(59, 130, 246, 0.08);
+}
+
+.order-filter-btn[data-status="pending"]:hover,
+.prescription-filter-btn[data-status="pending"]:hover {
+    background: rgba(249, 115, 22, 0.08);
+}
+
+.order-filter-btn[data-status="processing"]:hover {
+    background: rgba(59, 130, 246, 0.08);
+}
+
+.order-filter-btn[data-status="shipped"]:hover {
+    background: rgba(147, 51, 234, 0.08);
+}
+
+.order-filter-btn[data-status="delivered"]:hover,
+.prescription-filter-btn[data-status="verified"]:hover {
+    background: rgba(16, 185, 129, 0.08);
+}
+
+.order-filter-btn[data-status="cancelled"]:hover,
+.prescription-filter-btn[data-status="declined"]:hover {
+    background: rgba(239, 68, 68, 0.08);
+}
+
+.prescription-filter-btn[data-status="processed"]:hover {
+    background: rgba(147, 51, 234, 0.08);
+}
+
+/* Active/Selected state - filled color with white text and glow */
+.order-filter-btn.active,
+.prescription-filter-btn.active {
+    color: white !important;
+    transform: translateY(0);
+    font-weight: 700;
+}
+
+.order-filter-btn.active[data-status="all"],
+.prescription-filter-btn.active[data-status="all"] {
+    background: var(--accent-blue);
+    border-color: var(--accent-blue);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+.order-filter-btn.active[data-status="pending"],
+.prescription-filter-btn.active[data-status="pending"] {
+    background: #f97316;
+    border-color: #f97316;
+    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.4);
+}
+
+.order-filter-btn.active[data-status="processing"] {
+    background: #3b82f6;
+    border-color: #3b82f6;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+.order-filter-btn.active[data-status="shipped"] {
+    background: #9333ea;
+    border-color: #9333ea;
+    box-shadow: 0 4px 12px rgba(147, 51, 234, 0.4);
+}
+
+.order-filter-btn.active[data-status="delivered"],
+.prescription-filter-btn.active[data-status="verified"] {
+    background: #10b981;
+    border-color: #10b981;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+}
+
+.order-filter-btn.active[data-status="cancelled"],
+.prescription-filter-btn.active[data-status="cancelled"],
+.prescription-filter-btn.active[data-status="declined"] {
+    background: #ef4444;
+    border-color: #ef4444;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+}
+
+.prescription-filter-btn.active[data-status="processed"] {
+    background: #9333ea;
+    border-color: #9333ea;
+    box-shadow: 0 4px 12px rgba(147, 51, 234, 0.4);
+}
+
+/* Active hover - slightly darker with stronger glow */
+.order-filter-btn.active:hover,
+.prescription-filter-btn.active:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.1);
+}
+
+.order-filter-btn.active[data-status="all"]:hover,
+.prescription-filter-btn.active[data-status="all"]:hover {
+    box-shadow: 0 6px 16px rgba(59, 130, 246, 0.5);
+}
+
+.order-filter-btn.active[data-status="pending"]:hover,
+.prescription-filter-btn.active[data-status="pending"]:hover {
+    box-shadow: 0 6px 16px rgba(249, 115, 22, 0.5);
+}
+
+.order-filter-btn.active[data-status="processing"]:hover {
+    box-shadow: 0 6px 16px rgba(59, 130, 246, 0.5);
+}
+
+.order-filter-btn.active[data-status="shipped"]:hover {
+    box-shadow: 0 6px 16px rgba(147, 51, 234, 0.5);
+}
+
+.order-filter-btn.active[data-status="delivered"]:hover,
+.prescription-filter-btn.active[data-status="verified"]:hover {
+    box-shadow: 0 6px 16px rgba(16, 185, 129, 0.5);
+}
+
+.order-filter-btn.active[data-status="cancelled"]:hover,
+.prescription-filter-btn.active[data-status="declined"]:hover {
+    box-shadow: 0 6px 16px rgba(239, 68, 68, 0.5);
+}
+
+.prescription-filter-btn.active[data-status="processed"]:hover {
+    box-shadow: 0 6px 16px rgba(147, 51, 234, 0.5);
+}
+
+/*================================
+  13. BADGES & COUNT INDICATORS
+================================*/
+#order-count-badge,
+#prescription-count-badge {
+    padding: 8px 18px;
+    background: var(--accent-blue);
+    color: white;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9em;
+    box-shadow: var(--shadow-sm);
+}
+
+/*================================
+  14. SCROLLBAR STYLING
+================================*/
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--text-muted);
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-secondary);
+}
+
+/*================================
+  15. UTILITY CLASSES
+================================*/
+.text-muted {
+    color: var(--text-muted);
+}
+
+.text-primary {
+    color: var(--text-primary);
+}
+
+.text-success {
+    color: var(--success-green);
+}
+
+.text-danger {
+    color: var(--alert-red);
+}
+
+.text-warning {
+    color: var(--alert-orange);
+}
+
+.mb-10 {
+    margin-bottom: 10px;
+}
+
+.mb-20 {
+    margin-bottom: 20px;
+}
+
+.mt-10 {
+    margin-top: 10px;
+}
+
+.mt-20 {
+    margin-top: 20px;
+}

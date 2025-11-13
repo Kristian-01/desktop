@@ -3,12 +3,17 @@
   "version": "1.0.0",
   "main": "main.js",
   "scripts": {
-    "start": "electron ."
+    "start": "electron .",
+    "build": "electron-packager . Nine27Pharmacy --platform=win32 --arch=x64 --out=dist --overwrite --icon=assets/icon.ico",
+    "build:win": "electron-packager . Nine27Pharmacy --platform=win32 --arch=x64 --out=dist --overwrite",
+    "build:all": "electron-packager . Nine27Pharmacy --all --out=dist --overwrite"
   },
   "devDependencies": {
-    "electron": "^26.2.0"
+    "electron": "^26.6.10",
+    "electron-packager": "^17.1.2"
   },
   "dependencies": {
-    "firebase": "^12.4.0"
+    "firebase": "^9.23.0",
+    "nodemailer": "^6.10.1"
   }
 }

@@ -3,7 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <title>Nine 27 Pharmacy Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 <body>
@@ -12,15 +17,66 @@
         <nav class="sidebar">
             <div class="logo">Nine27 Pharmacy</div>
             <ul class="nav-links">
-                <li class="active" data-page="dashboard"><a href="#dashboard">Dashboard</a></li>
-                <li data-page="inventory"><a href="#inventory">Inventory Management</a></li>
-                <li data-page="categories"><a href="#categories">Categories Management</a></li>
-                <li data-page="orders"><a href="#orders">Order Management</a></li>
-                <li data-page="archive"><a href="#archive">Archive</a></li>
-                <li data-page="users"><a href="#users">User Management</a></li>
-                <li data-page="reports"><a href="#reports">Reports</a></li>
-                <li data-page="announcement"><a href="#announcement">Announcement</a></li>
-                <li data-page="settings"><a id="sidebar-logout-link" href="#settings">Logout</a></li>
+                <li class="active" data-page="dashboard">
+                    <a href="#dashboard">
+                        <i data-lucide="layout-dashboard"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li data-page="inventory">
+                    <a href="#inventory">
+                        <i data-lucide="package"></i>
+                        <span>Inventory Management</span>
+                    </a>
+                </li>
+                <li data-page="categories">
+                    <a href="#categories">
+                        <i data-lucide="folder"></i>
+                        <span>Categories Management</span>
+                    </a>
+                </li>
+                <li data-page="orders">
+                    <a href="#orders">
+                        <i data-lucide="shopping-cart"></i>
+                        <span>Order Management</span>
+                    </a>
+                </li>
+                <li data-page="prescriptions">
+                    <a href="#prescriptions">
+                        <i data-lucide="clipboard-list"></i>
+                        <span>Prescription Management</span>
+                    </a>
+                </li>
+                <li data-page="archive">
+                    <a href="#archive">
+                        <i data-lucide="archive"></i>
+                        <span>Archive</span>
+                    </a>
+                </li>
+                <li data-page="users">
+                    <a href="#users">
+                        <i data-lucide="users"></i>
+                        <span>User Management</span>
+                    </a>
+                </li>
+                <li data-page="reports">
+                    <a href="#reports">
+                        <i data-lucide="file-bar-chart"></i>
+                        <span>Reports</span>
+                    </a>
+                </li>
+                <li data-page="announcement">
+                    <a href="#announcement">
+                        <i data-lucide="megaphone"></i>
+                        <span>Announcement</span>
+                    </a>
+                </li>
+                <li data-page="settings">
+                    <a id="sidebar-logout-link" href="#settings">
+                        <i data-lucide="log-out"></i>
+                        <span>Logout</span>
+                    </a>
+                </li>
             </ul>
         </nav>
 
@@ -42,7 +98,15 @@
     </div>
 
     <!-- Scripts -->
-    <script src="navigation.js"></script> <!-- Your navigation handler -->
+    <script src="navigation.js?v=4.0"></script> <!-- Your navigation handler -->
+    <script>
+        // Initialize Lucide icons
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        });
+    </script>
     <script>
         // Example Firebase integration with preload.js API
         const addUserBtn = document.getElementById('add-user-btn');
